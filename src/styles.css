@@ -1504,3 +1504,14 @@ label.xp-skip { cursor: pointer; }
 }
 .admin-pill { font-weight: 700; }
 @media (max-width: 760px) { .admin-pill { display: none; } }
+
+/* ---------- לפני הטיסה: לא רלוונטי לי ---------- */
+.pt-more { position: relative; }
+.pt-menu { position: absolute; top: 100%; inset-inline-end: 0; z-index: 20; display: grid; min-width: 11rem; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow); overflow: hidden; }
+.pt-menu button { background: none; border: 0; text-align: start; padding: .65rem .9rem; font: inherit; color: var(--ink); cursor: pointer; white-space: nowrap; }
+.pt-menu button:hover { background: var(--surface-2); }
+.dot.skip { background: transparent !important; border: 1.5px dashed var(--c); opacity: .6; }
+.pt-skipped { display: grid; gap: .5rem; }
+.pt-skip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.pt-skip-list li { display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; border-radius: 12px; background: var(--surface-2); opacity: .8; text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, .25); }
+.pt-skip-list li button { text-decoration: none; }

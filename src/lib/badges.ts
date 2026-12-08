@@ -83,7 +83,11 @@ export function useBadges() {
     if (answers.rows.filter((x) => x.created_by === u).length >= 5) s.add('answers-5');
     if (status.rows.some((x) => x.created_by === u)) s.add('home');
     if (quiz.rows.some((q) => q.user_id === u && q.score >= 4)) s.add('quiz');
-    if (ptTasks.rows.length && ptTasks.rows.every((t) => ptDone.rows.some((d) => d.task_id === t.id && d.user_id === u))) s.add('pretrip');
+    { // "מוכנה לטיסה": כל המשימות שרלוונטיות לה סגורות (מה שסומן "לא רלוונטי" לא נחשב), ולפחות אחת באמת בוצעה
+      const mineRows = ptDone.rows.filter((d) => d.user_id === u);
+      const rel = ptTasks.rows.filter((t) => !mineRows.some((d) => d.task_id === t.id && d.skipped));
+      if (rel.length && rel.every((t) => mineRows.some((d) => d.task_id === t.id && !d.skipped))) s.add('pretrip');
+    }
     if (med.rows.some((m) => m.user_id === u && (m.blood_type || m.allergies || m.insurance))) s.add('medical');
     return s;
   }

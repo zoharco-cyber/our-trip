@@ -32,6 +32,6 @@ export type BagItem = { id: string; user_id: string; bag: 'big' | 'small'; text:
 export type WifiPassword = { id: string; place: string; network: string | null; password: string | null; note: string | null; created_by: string | null; created_at: string };
 export type WelcomeLetter = { user_id: string; content: string; opened_at: string | null; updated_at: string };
 export type PretripTask = { id: string; title: string; note: string | null; due_date: string; created_by: string | null };
-export type PretripDone = { task_id: string; user_id: string };
+export type PretripDone = { task_id: string; user_id: string; skipped?: boolean };
 export type MedicalCard = { user_id: string; blood_type: string | null; allergies: string | null; meds: string | null; conditions: string | null; insurance: string | null; insurance_phone: string | null; policy_no: string | null; emergency_name: string | null; emergency_phone: string | null; notes: string | null; updated_at: string };
 export type QuizResult = { user_id: string; week: string; score: number };
