@@ -1515,3 +1515,36 @@ label.xp-skip { cursor: pointer; }
 .pt-skip-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
 .pt-skip-list li { display: flex; align-items: center; gap: .6rem; padding: .55rem .8rem; border-radius: 12px; background: var(--surface-2); opacity: .8; text-decoration: line-through; text-decoration-color: rgba(0, 0, 0, .25); }
 .pt-skip-list li button { text-decoration: none; }
+
+/* ---------- הזמנות: כרטיס מפורט + עריכה ---------- */
+.bk-card { display: grid; gap: .7rem; }
+.bk-top { display: flex; gap: .7rem; align-items: flex-start; }
+.bk-title { display: block; font-size: 1.08rem; }
+.bk-when { display: block; }
+.bk-edit { flex: none; border: 1.5px solid color-mix(in srgb, var(--brand) 40%, transparent); background: transparent; color: var(--brand); border-radius: 999px; padding: .25rem .7rem; font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+.bk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .4rem; }
+.bk-f { background: var(--surface-2); border-radius: 12px; padding: .45rem .6rem; text-decoration: none; color: inherit; min-width: 0; }
+.bk-f.wide { grid-column: span 3; }
+.bk-f small { display: block; font-size: .7rem; color: var(--muted); }
+.bk-f b { display: block; overflow-wrap: anywhere; }
+a.bk-f b { color: var(--brand); }
+.bk-ref { display: flex; align-items: center; justify-content: space-between; gap: .6rem; width: 100%; border: 0; border-radius: 14px; padding: .55rem .8rem; background: #3a1830; color: #fff; font: inherit; cursor: pointer; text-align: start; }
+.bk-ref small { display: block; font-size: .7rem; color: #f6bfdc; }
+.bk-ref b { font-size: 1.25rem; letter-spacing: .12em; }
+.bk-copy { flex: none; background: #ff4fa8; border-radius: 999px; padding: .25rem .7rem; font-size: .8rem; font-weight: 700; }
+.bk-extra { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.bk-file { border: 1.5px dashed color-mix(in srgb, var(--brand) 50%, transparent); background: transparent; color: var(--brand); border-radius: 10px; padding: .3rem .7rem; font: inherit; font-size: .85rem; font-weight: 600; cursor: pointer; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bk-ppl { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; color: var(--muted); }
+.bk-ppl span { display: inline-flex; align-items: center; gap: .25rem; color: var(--ink); }
+.bk-sheet-wrap { position: fixed; inset: 0; z-index: 2500; background: rgba(30, 10, 25, .45); display: grid; align-items: end; justify-items: center; }
+.bk-sheet { width: min(560px, 100%); max-height: 92vh; max-height: 92dvh; overflow-y: auto; background: var(--surface); border-radius: 26px 26px 0 0; padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom, 0px)); box-shadow: 0 -10px 40px rgba(0, 0, 0, .25); animation: sheetUp .28s ease-out; }
+@keyframes sheetUp { from { transform: translateY(40px); opacity: 0; } }
+@media (min-width: 761px) { .bk-sheet-wrap { align-items: center; } .bk-sheet { border-radius: 26px; } }
+.bk-sheet h2 { background: none; box-shadow: none; padding: 0; color: var(--ink); } .bk-sheet h2::before { content: none; }
+.bk-sec { font-weight: 800; color: var(--brand); font-size: .9rem; } .bk-sec .muted { font-weight: 400; font-size: .8rem; }
+.bk-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .5rem; }
+.bk-fields .field.wide { grid-column: span 3; }
+.bk-fields input { min-width: 0; }
+.bk-actions { align-items: center; position: sticky; bottom: calc(-1rem - env(safe-area-inset-bottom, 0px)); background: var(--surface); padding: .6rem 0 .2rem; }
+.link-btn.bad { color: #dc2626; text-decoration: none; }
+@media (max-width: 560px) { .bk-sheet .form-grid { grid-template-columns: minmax(0, 1fr); } .bk-fields { grid-template-columns: repeat(2, minmax(0, 1fr)); } .bk-fields .field.wide { grid-column: span 2; } }
