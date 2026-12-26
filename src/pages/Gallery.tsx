@@ -22,7 +22,7 @@ export default function Gallery() {
       <div className="row-between wrap">
         <div>
           <h1>גלריה</h1>
-          <p className="muted">{guest ? 'תמונות שהבנות בחרו לשתף' : 'כדי שתמונה תופיע לאורחים, פותחים אותה ובוחרים "הצגה לאורחים".'}</p>
+          <p className="muted">{guest ? 'תמונות שהבנות בחרו לשתף' : 'כדי שתמונה תופיע לאורחים: לוחצים על 🙈 בפינת התמונה (או פותחים אותה ומדליקים "גלוי לאורחים").'}</p>
         </div>
         {!guest && <PhotoUpload onDone={photos.reload} />}
       </div>
