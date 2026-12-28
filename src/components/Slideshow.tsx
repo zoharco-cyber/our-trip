@@ -1,30 +1,8 @@
 import { useEffect, useState } from 'react';
 import { reducedMotion } from '../lib/fx';
-import { supabase } from '../lib/supabase';
 import { useTable } from '../lib/useTable';
 import { usePhotoUrls } from '../lib/photos';
 import type { Photo, Place } from '../lib/types';
-
-/** התמונות הקבועות של דף הבית: תיקיית home בתוך האחסון (גלויה לכולם) */
-function useHomeSlides() {
-  const [urls, setUrls] = useState<string[]>(() => {
-    try { return JSON.parse(localStorage.getItem('cache:home-slides') || '[]'); } catch { return []; }
-  });
-  useEffect(() => {
-    (async () => {
-      const { data } = await supabase.storage.from('photos').list('home', { limit: 100, sortBy: { column: 'name', order: 'asc' } });
-      const paths = (data || []).filter((f) => f.id && /\.(jpe?g|png|webp)$/i.test(f.name)).map((f) => `home/${f.name}`);
-      if (!paths.length) return;
-      const signed = await supabase.storage.from('photos').createSignedUrls(paths, 60 * 60 * 24 * 7);
-      const list = (signed.data || []).map((x) => x.signedUrl).filter(Boolean) as string[];
-      if (list.length) {
-        setUrls(list);
-        try { localStorage.setItem('cache:home-slides', JSON.stringify(list)); } catch { /* ignore */ }
-      }
-    })();
-  }, []);
-  return urls;
-}
 
 // שקופיות מאוירות עד שיהיו תמונות אמיתיות
 const DREAMS = [
@@ -35,7 +13,8 @@ const DREAMS = [
 ];
 
 export default function Slideshow() {
-  const home = useHomeSlides();
+  // רק תמונות מהטיול (הגלריה). התמונות הקבועות מלפני ההשקה הוסרו
+  useEffect(() => { try { localStorage.removeItem('cache:home-slides'); } catch { /* ignore */ } }, []);
   // מהגלריה: רק תמונות שסומנו "גלוי לאורחים", מהחדשה לישנה
   const pub = useTable<Photo>('photos', { order: 'created_at', ascending: false, filter: (q) => q.eq('is_public', true).limit(30) });
   const places = useTable<Place>('places');
@@ -43,8 +22,7 @@ export default function Slideshow() {
   const fromGallery = pub.rows.filter((p) => pubUrls[p.path]).map((p) => ({
     key: p.id, img: pubUrls[p.path], title: places.rows.find((x) => x.id === p.place_id)?.name || '', sub: p.caption || '',
   }));
-  const homeSlides = home.map((url, k) => ({ key: 'h' + k, img: url, title: '', sub: '' }));
-  const ready = [...fromGallery, ...homeSlides];
+  const ready = fromGallery;
   const slides = ready.length
     ? ready
     : DREAMS.map((d) => ({ key: d.title, img: '', title: d.title, sub: d.sub, art: d.art, bg: d.bg }));
